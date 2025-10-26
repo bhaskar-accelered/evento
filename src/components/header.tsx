@@ -3,8 +3,8 @@
 import Link from "next/link";
 import Logo from "./logo";
 import { usePathname } from "next/navigation";
-import { clsx } from "clsx";
 import { motion } from "framer-motion";
+import { cn } from "@/libs/utils";
 
 const routes = [
   { name: "Home", path: "/" },
@@ -23,8 +23,8 @@ export default function Header() {
           {routes.map((route) => (
             <li
               key={route.path}
-              className={clsx(
-                " hover:text-white flex items-center transition",
+              className={cn(
+                " hover:text-white flex items-center relative transition",
                 {
                   "text-white": activePathname === route.path,
                   "text-white/50": activePathname !== route.path,
@@ -34,7 +34,10 @@ export default function Header() {
               <Link href={route.path}>{route.name}</Link>
 
               {activePathname === route.path && (
-                <motion.div className="bg-accent h-1 w-full absolute bottom-0"></motion.div>
+                <motion.div
+                  layoutId="header-active-link"
+                  className="bg-accent h-1 w-full absolute bottom-0"
+                ></motion.div>
               )}
             </li>
           ))}
