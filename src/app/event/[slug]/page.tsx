@@ -1,6 +1,7 @@
 import H1 from "@/components/h1";
-import { EventoEvent } from "@/libs/types";
-import { capitalizeFirstLetter, getEvent } from "@/libs/utils";
+import { getEvent } from "@/libs/server-utils";
+import { capitalizeFirstLetter } from "@/libs/utils";
+import { EventoEvent } from "@prisma/client";
 import { Metadata } from "next";
 import Image from "next/image";
 import React from "react";
@@ -17,6 +18,21 @@ export async function generateMetadata({
   } as Metadata;
 }
 
+//the events to be statically generated at build time
+export async function generateStaticParams() {
+  //top 100 most popular events
+  return [
+    {
+      slug: "dj-practice-session",
+    },
+    {
+      slug: "science-space-expo",
+    },
+    {
+      slug: "global-food-festival",
+    },
+  ];
+}
 export default async function EventPage({ params }: EventPageProps) {
   const slug = params.slug;
 
